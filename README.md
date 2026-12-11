@@ -1,33 +1,46 @@
 # Cacedent · Contenido
 
-Aplicación de Cacedent para revisar videos y propuestas, con su identidad visual y acceso sin contraseña.
+Interfaz sin contraseña para revisar videos y propuestas, aprobar el contenido y elegir su fecha y hora de publicación.
 
-## Sitio existente
+## Uso
 
-https://glistening-choux-0a2bb5.netlify.app/
+1. Abrir Videos o Propuestas.
+2. Revisar y aprobar el contenido.
+3. Elegir fecha y hora, en la zona horaria de Cacedent: America/Lima.
+4. Guardar la fecha en la copia HTML, o confirmar Programar en Buffer desde el panel conectado.
 
-Este proyecto debe vincularse al sitio existente de Netlify, conservando su dirección.
+Los horarios ofrecidos proceden del calendario real de Cacedent en Buffer. La API no proporciona datos de personas conectadas ni recomendaciones de audiencia. En la copia HTML son una instantánea del calendario; en el panel se consultan al cargar. No se muestran fechas de creación.
 
 ## Archivos
 
-- `public/index.html`: estructura y propuestas.
-- `public/assets/estilos.css`: diseño y colores.
-- `public/assets/app.js`: interacción y aprobación visual.
-- `public/videos/`: videos que se muestran en la aplicación.
-- `netlify.toml`: publica la carpeta `public` sin un proceso de compilación.
+- public/index.html: interfaz y propuestas.
+- public/assets/app.js: revisión, aprobación y elección de fecha.
+- public/assets/schedule.js: fechas y conversión de zona horaria a UTC.
+- public/assets/estilos.css: identidad visual y diseño adaptable.
+- public/videos/: video de Cacedent optimizado para la web.
+- server/buffer-api.mjs: servidor usado por el panel conectado.
+- scripts/build-html.py: exportación de un HTML portátil.
 
-El Reel 04 incluye sus 15 segundos y su resolución vertical de 1080 × 1920. La copia web se optimizó para cargar más rápido; el archivo original permanece disponible por separado.
-
-## Actualizaciones a pedido
-
-Juan Carlos solicita el cambio en la conversación. El asistente actualiza y verifica los archivos, sube el cambio a la rama de publicación de GitHub y comprueba el despliegue de Netlify. No se hacen cambios de contenido ni publicaciones por iniciativa propia.
-
-## Estado de esta versión
-
-Conserva el comportamiento del HTML entregado: el video se puede revisar y aprobar en el navegador. El envío real a redes mediante Buffer pertenece al panel conectado, y esta copia estática no contiene ninguna credencial de Buffer.
-
-## Comprobaciones locales
+## Comprobaciones
 
 ```sh
 node --check public/assets/app.js
+node --check public/assets/schedule.js
+node --test scripts/check-buffer.mjs
 ```
+
+## Exportar el HTML con el video incluido
+
+```sh
+python scripts/build-html.py --output index.html --embed-video
+```
+
+Las fechas locales se guardan en el navegador y no se envían a Buffer. En el panel conectado, solo Programar en Buffer envía la fecha confirmada; aprobar el contenido no publica. El servidor valida el canal, el contenido revisado, el estado de Buffer y la fecha futura.
+
+Las credenciales se guardan como secretos del servidor y no forman parte de este repositorio ni del HTML.
+
+## Publicación
+
+netlify.toml mantiene public como carpeta de publicación. El sitio existente es https://glistening-choux-0a2bb5.netlify.app/. Su vinculación automática con este repositorio sigue pendiente. El panel con Buffer se despliega por separado.
+
+Las actualizaciones se realizan cuando se solicitan en esta conversación.
