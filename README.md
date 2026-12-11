@@ -16,7 +16,7 @@ Este proyecto debe vincularse al sitio existente de Netlify, conservando su dire
 - `public/videos/`: videos que se muestran en la aplicación.
 - `netlify.toml`: publica la carpeta `public` sin un proceso de compilación.
 
-El Reel 04 se conserva completo, sin volver a comprimir el archivo.
+El Reel 04 incluye sus 15 segundos y su resolución vertical de 1080 × 1920. La copia web se optimizó para cargar más rápido; el archivo original permanece disponible por separado.
 
 ## Actualizaciones a pedido
 
