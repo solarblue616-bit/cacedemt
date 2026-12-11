@@ -22,6 +22,9 @@ for name in ['schedule.js', 'app.js']:
     html = html.replace('<script src="assets/' + name + '" defer></script>', '<script>' + code + '</script>')
 for name in ['logo-cacedent.jpg', 'reel-04-portada.jpg']:
     html = html.replace('assets/' + name, data_uri(root / 'assets' / name, 'image/jpeg'))
+for image in (root / 'assets/carruseles').glob('*.png'):
+    relative = str(image.relative_to(root))
+    html = html.replace(relative, data_uri(image, 'image/png') if args.embed_video else 'https://raw.githubusercontent.com/solarblue616-bit/cacedemt/main/public/' + relative)
 video = 'videos/cacedent-reel-04-venta-v2.mp4'
 source = data_uri(root / video, 'video/mp4') if args.embed_video else 'https://raw.githubusercontent.com/solarblue616-bit/cacedemt/main/public/' + video
 html = html.replace(video, source)
