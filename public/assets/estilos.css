@@ -11,3 +11,85 @@ dialog{width:calc(100% - 32px);max-width:620px;border:1px solid var(--border);bo
 .network-row{position:relative}.network-toggle{right:0;top:50%;transform:translateY(-50%)}.carousel-viewer{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 auto 12px;max-width:350px;border-radius:14px}.carousel-viewer img{width:100%;flex:0 0 100%;aspect-ratio:4/5;object-fit:contain;scroll-snap-align:start}.swipe-help{text-align:center;font-size:.875rem;color:var(--muted);margin-bottom:20px}
 
 @media(max-width:600px){.network-badge{font-size:.875rem}.connection{max-width:190px}}
+
+/* A short, guided path from carousel to publication. */
+button:disabled{cursor:not-allowed}
+.carousel-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.carousel-grid .card{padding:12px;border-radius:20px}
+.carousel-grid .preview{aspect-ratio:4/5;border-radius:12px}
+.carousel-cover{display:block;border:0;padding:0;width:100%;height:100%;background:var(--pale);color:inherit}
+.carousel-cover>img{display:block;width:100%;height:100%;object-fit:contain}
+.carousel-cover:focus-visible{outline-offset:-5px}
+.carousel-grid .card-body{padding:18px 6px 6px}
+.carousel-grid .card-top{gap:6px;margin-bottom:10px}
+.carousel-grid h3{font-size:1.1rem;min-height:3.1em;margin-bottom:18px}
+.carousel-grid .status{padding:3px 8px}
+.carousel-grid .publication-date{margin:12px 0}
+.publication-dialog{max-width:860px;background:#fff}
+.publication-dialog .dialog-body{padding:0 28px}
+.flow-steps{display:flex;gap:20px;padding:20px 0 24px;color:var(--muted);font-size:.875rem}
+.flow-steps span{padding-bottom:9px;border-bottom:3px solid var(--border);flex:1}
+.flow-steps [aria-current=step]{color:var(--blue);font-weight:700;border-color:var(--blue)}
+.review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:32px;align-items:center}
+.review-gallery{min-width:0;text-align:center}
+#review-image{width:100%;height:360px;max-height:44dvh;object-fit:contain;display:block;border-radius:12px;background:#f1f7fa}
+.review-thumbnails{display:flex;gap:9px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.review-thumbnail{width:46px;height:57px;padding:2px;border:2px solid transparent;border-radius:7px;background:#edf3f6;overflow:hidden}
+.review-thumbnail[aria-pressed=true]{border-color:var(--blue);background:#fff}
+.review-thumbnail img{width:100%;height:100%;object-fit:contain;display:block;border-radius:3px}
+.gallery-help{font-size:.875rem;color:var(--muted);margin-top:9px}
+.review-copy h3{font-size:1.8rem;line-height:1.25;letter-spacing:-.045em;margin-bottom:12px}
+.review-copy>p{color:var(--muted);font-size:1rem}
+.publication-caption{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:24px;padding:15px 0;font-size:.95rem}
+.publication-caption summary{font-weight:600;color:var(--blue);cursor:pointer}
+.publication-caption summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.publication-caption p{white-space:pre-line;margin-top:14px;color:var(--muted);font-size:.875rem}
+.review-note{display:flex;align-items:center;gap:12px;margin-top:24px;font-size:.875rem;color:var(--muted)}
+.review-note svg{color:var(--blue)}
+.flow-footer{position:sticky;bottom:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;margin-top:24px;border-top:1px solid var(--border);background:#fff}
+.flow-footer>span{font-size:.875rem;color:var(--muted);max-width:360px;line-height:1.5}
+.dialog-body .flow-footer .button.primary{width:auto;min-width:210px;flex-shrink:0}
+.publish-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.publish-preview{background:#f0f8fb;border:1px solid var(--border);padding:18px;border-radius:18px}
+.publish-preview>img{width:100%;height:225px;object-fit:contain;display:block;border-radius:10px;margin-bottom:18px}
+.publish-preview .eyebrow{margin-bottom:6px}
+.publish-preview h3{font-size:1.2rem;line-height:1.4}
+.publish-preview p{font-size:.875rem;color:var(--muted);margin:8px 0}
+.text-button{border:0;padding:10px 0;background:none;color:var(--blue);font:inherit;font-size:.875rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.publish-options .network-list{margin:0 0 26px}
+.publish-options .network-list legend{font-size:1.1rem;margin-bottom:2px;font-weight:700}
+.network-row{gap:10px;min-height:70px}
+.network-toggle{z-index:1;cursor:pointer}
+.network-toggle:disabled+.toggle-track{opacity:.4}
+.network-row:has(input:not(:checked)) .network-symbol{background:#e6edf1;color:#57717e}
+.when-heading{margin:0 0 15px}
+.when-heading h3{font-size:1.1rem}
+.when-heading span{font-size:.875rem;color:var(--muted)}
+.publish-options .schedule-summary{margin:20px 0 0}
+.publish-options .calendar-caption{line-height:1.6;margin-top:10px}
+.review-video{width:100%;height:400px;max-height:48dvh;object-fit:contain;background:var(--dark);border-radius:12px}
+@media(max-width:850px){.carousel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-layout,.publish-layout{gap:24px}}
+@media(max-width:600px){
+ .carousel-grid{grid-template-columns:1fr}
+ .carousel-grid h3{min-height:0;font-size:1.25rem}
+ .publication-dialog .dialog-body{padding:0 20px}
+ .flow-steps{padding:16px 0 18px;gap:16px}
+ .review-layout,.publish-layout{grid-template-columns:1fr;gap:20px}
+ #review-image{height:290px;max-height:36dvh}
+ .review-copy .eyebrow,.review-note,.review-copy>p{display:none}
+ .review-copy h3{font-size:1.2rem;margin-bottom:0}
+ .publication-caption{margin-top:12px;padding:12px 0}
+ .review-thumbnail{width:37px;height:46px}
+ .flow-footer{flex-direction:column;gap:12px;margin-top:18px;padding:16px 0 max(16px,env(safe-area-inset-bottom))}
+ .flow-footer>span{max-width:none;width:100%;text-align:center}
+ .dialog-body .flow-footer .button.primary{width:100%;min-width:0}
+ .publish-preview{display:flex;gap:14px;align-items:center;padding:12px;border-radius:12px}
+ .publish-preview>img{width:62px;height:78px;margin:0;flex-shrink:0;object-fit:cover}
+ .publish-preview h3{font-size:1rem}
+ .publish-preview .eyebrow{display:none}
+ .publish-preview p{margin:3px 0 0}
+ .publish-preview .text-button{padding:4px 0 0}
+ .publish-options .network-list{margin-bottom:22px}
+ .network-row{min-height:64px}
+ .review-video{max-height:36dvh}
+}

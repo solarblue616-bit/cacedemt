@@ -4,10 +4,12 @@ Interfaz sin contraseña para revisar videos y propuestas, aprobar el contenido 
 
 ## Uso
 
-1. Abrir Videos o Propuestas.
-2. Revisar y aprobar el contenido.
-3. Elegir fecha y hora, en la zona horaria de Cacedent: America/Lima.
-4. Guardar la fecha en la copia HTML, o confirmar Programar en Buffer desde el panel conectado.
+1. Abrir Videos o Carruseles y elegir el contenido.
+2. Revisar las imágenes con las miniaturas y pulsar Continuar.
+3. Activar las redes deseadas y elegir la fecha y hora de publicación (America/Lima).
+4. Confirmar Aprobar y programar desde el panel conectado. La copia HTML solo guarda la selección en el navegador.
+
+El recorrido conserva fecha, hora y redes al volver a revisar las imágenes. Cada red indica si recibirá el contenido. El botón final se habilita solo con una red activa y una fecha y hora futuras.
 
 Los horarios ofrecidos proceden del calendario real de Cacedent en Buffer. La API no proporciona datos de personas conectadas ni recomendaciones de audiencia. En la copia HTML son una instantánea del calendario; en el panel se consultan al cargar. No se muestran fechas de creación.
 
@@ -35,7 +37,7 @@ node --test scripts/check-buffer.mjs
 python scripts/build-html.py --output index.html --embed-video
 ```
 
-Las fechas locales se guardan en el navegador y no se envían a Buffer. En el panel conectado, solo Programar en Buffer envía la fecha confirmada; aprobar el contenido no publica. El servidor valida el canal, el contenido revisado, el estado de Buffer y la fecha futura.
+Las fechas locales se guardan en el navegador y no se envían a Buffer. En el panel conectado, solo Aprobar y programar confirma el contenido y envía la publicación para la fecha elegida. El servidor valida el canal, el contenido revisado, el estado de Buffer y la fecha futura.
 
 Las credenciales se guardan como secretos del servidor y no forman parte de este repositorio ni del HTML.
 
