@@ -8,9 +8,10 @@ let calendar=JSON.parse($('#schedule-data').textContent),timeZone=calendar.timeZ
 let tab=location.hash==='#propuestas'?'propuestas':'videos',items=[],loading=false,loadError='',toastTimer;
 function readSaved(key){try{const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}}
 let publicationFlow=null;
+const downloading=new Set();
 let networkPrefs=readSaved('cacedent.redes.v1');
 let approvals=readSaved('cacedent.aprobaciones.v3'),dates=readSaved('cacedent.publicaciones.v1');
-const paths={tooth:'<path d="M12 4C8 1 3 3 3 8c0 4 1.6 6 2.4 10 .4 2 1 3 2.1 3 2.4 0 1.6-7 4.5-7s2.1 7 4.5 7c1.1 0 1.7-1 2.1-3 .8-4 2.4-6 2.4-10 0-5-5-7-9-4Z"/>',video:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/>',content:'<rect x="5" y="3" width="16" height="17" rx="2"/><path d="M3 7v14h14M9 7h8M9 11h8m-8 4h5"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',play:'<path d="m6 3 15 9-15 9Z"/>',left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const paths={tooth:'<path d="M12 4C8 1 3 3 3 8c0 4 1.6 6 2.4 10 .4 2 1 3 2.1 3 2.4 0 1.6-7 4.5-7s2.1 7 4.5 7c1.1 0 1.7-1 2.1-3 .8-4 2.4-6 2.4-10 0-5-5-7-9-4Z"/>',video:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/>',content:'<rect x="5" y="3" width="16" height="17" rx="2"/><path d="M3 7v14h14M9 7h8M9 11h8m-8 4h5"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',play:'<path d="m6 3 15 9-15 9Z"/>',left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[n]||paths.content}</svg>`;
 $('#video-icon').innerHTML=icon('video');$('#content-icon').innerHTML=icon('content');$('#welcome-art').innerHTML=icon('tooth');$('#close-dialog').innerHTML=icon('close');
 function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,5000);}
@@ -62,7 +63,18 @@ function reviewContent(){
  if(p.kind==='video')media=`<video class="review-video" src="${E(safeURL(p.assets?.find(a=>a.kind==='video')?.url))}" controls playsinline preload="metadata"></video>`;
  else if(p.example)media=`<div class="mini-proposal">${poster(p)}</div>`;
  else media=`<div class="review-gallery"><img id="review-image" src="${E(safeURL(p.assets[publicationFlow.slide].url))}" alt="${E(p.title)}, imagen ${publicationFlow.slide+1}"><div class="review-thumbnails" aria-label="Imágenes en orden de publicación">${p.assets.map((a,i)=>`<button type="button" class="review-thumbnail" data-review-slide="${i}" aria-label="Ver imagen ${i+1}${i===0?', portada':''}" aria-pressed="${i===publicationFlow.slide}"><img src="${E(safeURL(a.url))}" alt=""></button>`).join('')}</div><p class="gallery-help">${p.assets.length} imágenes · Toca una miniatura para verla.</p></div>`;
- show(p.kind==='video'?'Revisa tu video':'Revisa tu carrusel',`${flowSteps('review')}<div class="review-layout"><div>${media}</div><div class="review-copy"><span class="eyebrow">Listo para tu comunidad</span><h3>${E(p.title)}</h3><p>Así se verá el contenido que compartirás.</p><details class="publication-caption"><summary>Ver texto de la publicación</summary><p>${E(p.caption)}</p></details><div class="review-note">${icon('calendar')}<p>Después eliges las redes, la fecha y la hora.</p></div></div></div><div class="flow-footer"><span>Continúa cuando hayas revisado el contenido.</span><button class="button primary" type="button" data-action="continue-publication">Continuar</button></div>`);
+ show(p.kind==='video'?'Revisa tu video':'Revisa tu carrusel',`${flowSteps('review')}<div class="review-layout"><div>${media}</div><div class="review-copy"><span class="eyebrow">Listo para tu comunidad</span><h3>${E(p.title)}</h3><p>Así se verá el contenido que compartirás.</p><details class="publication-caption"><summary>Ver texto de la publicación</summary><p>${E(p.caption)}</p></details>${p.kind!=='video'&&!p.example?`<div class="download-block"><button class="button secondary" type="button" data-action="download-images" data-id="${E(p.id)}" ${downloading.has(p.id)?'disabled':''}>${icon('download')}<span>${downloading.has(p.id)?'Preparando imágenes…':'Descargar imágenes'}</span></button><p>Archivo ZIP · ${p.assets.length} imágenes originales en orden.</p></div>`:''}<div class="review-note">${icon('calendar')}<p>Después eliges las redes, la fecha y la hora.</p></div></div></div><div class="flow-footer"><span>Continúa cuando hayas revisado el contenido.</span><button class="button primary" type="button" data-action="continue-publication">Continuar</button></div>`);
+}
+async function downloadImages(p,button){
+ if(downloading.has(p.id))return;
+ downloading.add(p.id);button.disabled=true;button.setAttribute('aria-busy','true');button.querySelector('span').textContent='Preparando imágenes…';
+ try{
+  const file=await window.CacedentDownloads.prepare(p.title,p.assets.map(a=>({...a,url:safeURL(a.url)})));
+  const url=URL.createObjectURL(file.blob),link=document.createElement('a');
+  link.href=url;link.download=file.name;link.hidden=true;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Descarga preparada. El ZIP contiene las imágenes originales en orden.');
+ }catch(error){toast(error.message||'No pudimos preparar la descarga. Vuelve a intentar.');}
+ finally{downloading.delete(p.id);const current=$('[data-action="download-images"][data-id="'+CSS.escape(p.id)+'"]');if(current){current.disabled=false;current.removeAttribute('aria-busy');current.querySelector('span').textContent='Descargar imágenes';}}
 }
 function selectReviewImage(index){
  const p=publicationFlow?.post;if(!p?.assets?.[index])return;
@@ -107,6 +119,6 @@ document.addEventListener('click',e=>{
  if(action==='close')return close();if(action==='reload')return load();
  if(action==='continue-publication')return schedule(publicationFlow.post);
  if(action==='back-review')return backToReview();
- const p=items.find(p=>p.id===b.dataset.id);if(p&&action==='review')startReview(p);
+ const p=items.find(p=>p.id===b.dataset.id);if(!p)return;if(action==='download-images')return downloadImages(p,b);if(action==='review')startReview(p);
 });
 $$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;location.hash=tab;render();}));$('#close-dialog').addEventListener('click',close);$('#dialog').addEventListener('close',()=>$$('video').forEach(v=>v.pause()));$('#dialog').addEventListener('click',e=>{if(e.target===$('#dialog')){const r=$('#dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});window.addEventListener('hashchange',()=>{tab=location.hash==='#propuestas'?'propuestas':'videos';render();});$$('[role="tab"]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const other=$$('[role="tab"]').find(v=>v!==b);other.focus();other.click();}}));load();

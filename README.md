@@ -50,3 +50,7 @@ Las actualizaciones se realizan cuando se solicitan en esta conversación.
 ## Redes y propuestas visuales
 
 El panel muestra Facebook, Instagram y TikTok de Cacedent. Los interruptores incluyen o excluyen cada red de un envío; si todas están desactivadas, no se puede programar. Solo se programan las redes seleccionadas, tras aprobar el contenido y confirmar fecha y hora. Las propuestas nuevas incluyen imágenes generadas con IA y conservan el logo de Cacedent. Las escenas son publicitarias e ilustrativas; no representan testimonios ni pacientes reales. No se han publicado contenidos durante las comprobaciones.
+
+## Descargar carruseles
+
+Al revisar un carrusel, Descargar imágenes guarda un único ZIP con las imágenes originales numeradas en orden. No requiere aprobar ni programar. La copia HTML incluye la misma descarga con sus imágenes integradas.

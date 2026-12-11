@@ -28,7 +28,7 @@ def data_uri(path, mime):
 css = (root / 'assets/estilos.css').read_text()
 css = css.replace('fonts/Montserrat.ttf', data_uri(root / 'assets/fonts/Montserrat.ttf', 'font/ttf'))
 html = html.replace('<link rel="stylesheet" href="assets/estilos.css">', '<style>' + css + '</style>')
-for name in ['schedule.js', 'app.js']:
+for name in ['schedule.js', 'download.js', 'app.js']:
     code = (root / 'assets' / name).read_text().replace('</script', '<\\/script')
     html = html.replace('<script src="assets/' + name + '" defer></script>', '<script>' + code + '</script>')
 for name in ['logo-cacedent.jpg', 'reel-04-portada.jpg']:
